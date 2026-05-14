@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Firebase Kayıt Formu</title>
+    <script type="module">
+        // Firebase SDK importları
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-auth.js";
+
+        // Firebase yapılandırması
+        const firebaseConfig = {
+          apiKey: "AIzaSyAhGlZoe_Dq_D2tT6c6tPAPLvDNzobkEgY",
+          authDomain: "arzu-a57f8.firebaseapp.com",
+          projectId: "arzu-a57f8",
+          storageBucket: "arzu-a57f8.firebasestorage.app",
+          messagingSenderId: "708566551610",
+          appId: "1:708566551610:web:ca387712d0e5e9889cf903",
+          measurementId: "G-2HDVVTEM27"
+        };
+
+        // Firebase başlat
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Form gönderimi
+        window.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signup-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Sayfanın yenilenmesini önler
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then((userCredential) => {
+                        const user = userCredential.user;
+                        alert('Kayıt başarılı! Hoş geldiniz, ' + user.email);
+                        form.reset();
+                    })
+                    .catch((error) => {
+                        alert('Hata: ' + error.message);
+                    });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>Kayıt Ol</h2>
+    <form id="signup-form">
+        <label for="email">E-posta:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="password">Şifre:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <button type="submit">Kayıt Ol</button>
+    </form>
+</body>
+</html>
